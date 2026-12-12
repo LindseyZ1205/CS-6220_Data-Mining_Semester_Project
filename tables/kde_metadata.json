@@ -1,0 +1,77 @@
+{
+  "method": "Gaussian kernel density estimation",
+  "course_topic": "Module 3: density estimation",
+  "created_utc": "2026-12-12T04:27:25.054363+00:00",
+  "split_seed": 6220,
+  "raw_rows": 356158,
+  "eligible_rows": 318308,
+  "excluded_rows": 37850,
+  "missing_bmi_rows": 32562,
+  "missing_mental_health_rows": 6484,
+  "missing_both_rows": 1196,
+  "train_rows": 254646,
+  "validation_rows": 63662,
+  "split_fingerprints": {
+    "algorithm": "SHA256 of sorted zero-based source-row indices as little-endian int64",
+    "train_sha256": "39dd01b1178b84d752c607e93facad4a46bc5710336298d4f4622499ebf638ad",
+    "validation_sha256": "2a3fe28c72c9a5d8e18d3bceea287159171e9af463276b521622a5e47340f4e1"
+  },
+  "versions": {
+    "python": "3.12.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "matplotlib": "3.9.4"
+  },
+  "groups": [
+    "0 days",
+    "1-13 days",
+    "14-30 days"
+  ],
+  "bandwidths_bmi_units": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "selected_bandwidths": {
+    "0 days": 0.5,
+    "1-13 days": 0.5,
+    "14-30 days": 0.5
+  },
+  "sample_policy": "All eligible rows; repeated BMI values are represented by exact frequency weights. No respondent sampling.",
+  "split_policy": "80/20 split of eligible rows, stratified by jurisdiction, fixed seed.",
+  "selection_policy": "Within each response group, maximize mean validation log density among 0.5, 1 and 2 BMI units.",
+  "validation_limitation": "The 20% split is used for bandwidth selection, not an untouched final test. No unbiased test-performance claim is made.",
+  "plot_policy": "All three bandwidths refitted on all eligible rows within each group; histograms share 1-unit bins and each group has unit area.",
+  "integration_grid": {
+    "start": -3.9800000000000004,
+    "stop": 114.43,
+    "points": 2370
+  },
+  "density_integrals": {
+    "0 days": {
+      "0.5": 1.0000000000000004,
+      "1.0": 1.0000000000000004,
+      "2.0": 1.0000000000000004
+    },
+    "1-13 days": {
+      "0.5": 1.0000000000000007,
+      "1.0": 1.0000000000000004,
+      "2.0": 1.0000000000000004
+    },
+    "14-30 days": {
+      "0.5": 1.0000000000000007,
+      "1.0": 1.0000000000000009,
+      "2.0": 1.0000000000000007
+    }
+  },
+  "overlap_policy": "Area under the minimum of each pair of selected, full-sample KDE curves. This is descriptive shape overlap, not a statistical test or classification accuracy.",
+  "scope": "Supplementary BMI shape comparison; not a test of sleep or activity effects, a causal model, or a diagnostic classifier.",
+  "limitations": [
+    "Unweighted survey respondents and nonrandom missing answers.",
+    "Gaussian kernels have unbounded support, although BMI is positive.",
+    "Bandwidth candidates are prespecified; curve peaks may change with smoothing.",
+    "Small validation-score differences do not establish meaningful group differences."
+  ],
+  "elapsed_seconds": 5.772
+}

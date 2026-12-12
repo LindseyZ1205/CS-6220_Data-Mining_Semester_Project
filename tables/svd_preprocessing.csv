@@ -1,0 +1,9 @@
+variable,role,train_median,train_mean,train_scale,train_missing_n,holdout_missing_n,handling
+SLEPTIM1,numeric,,7.087157637078199,1.4210108590462955,0,0,exclude missing sleep; standardize
+_BMI5,numeric,27.41,28.41856285490578,6.326521420264285,15277,3831,training median plus missing indicator
+_AGEG5YR,categorical,,,,4181,1035,one-hot; separate Missing category
+SEXVAR,categorical,,,,0,0,one-hot; separate Missing category
+INCOME3,categorical,,,,45426,11421,one-hot; separate Missing category
+EDUCA,categorical,,,,1188,307,one-hot; separate Missing category
+EXERANY2,categorical,,,,597,161,one-hot; separate Missing category
+_SMOKER3,categorical,,,,2164,584,one-hot; separate Missing category

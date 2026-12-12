@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-12-12T04:30:09.281585+00:00",
+  "method": "Sparse TruncatedSVD; randomized solver; uncentered encoded matrix",
+  "course_topic": "Module 4: dimensionality reduction",
+  "seed": 6220,
+  "total_rows": 356158,
+  "eligible_rows": 328873,
+  "python_version": "3.12.0",
+  "package_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2"
+  },
+  "split_fingerprints": {
+    "training_source_rows_sha256": "f9e1c857bba5d10f144cdf193a8cd6adf90ebe3629822cb7638fe10f33f69d45",
+    "holdout_source_rows_sha256": "b892f259a2c3f02c65a311581115fe1503c131ad900fdee3c949bbf6ae700800",
+    "definition": "Sorted zero-based source-row labels stored as little-endian signed int64 before hashing; labels are not exported."
+  },
+  "excluded_missing_sleep": 27285,
+  "train_rows": 263098,
+  "holdout_rows": 65775,
+  "input_fields": [
+    "SLEPTIM1",
+    "_BMI5",
+    "_AGEG5YR",
+    "SEXVAR",
+    "INCOME3",
+    "EDUCA",
+    "EXERANY2",
+    "_SMOKER3"
+  ],
+  "excluded_outcome_fields": [
+    "MENTHLTH",
+    "all outcome-derived fields"
+  ],
+  "split": "80/20 random split stratified by _STATE among valid-sleep rows; not a new population sample",
+  "encoded_features": 47,
+  "selected_components": 23,
+  "variance_threshold": 0.9,
+  "threshold_met": true,
+  "selected_train_variance": 0.9010362114336005,
+  "selected_holdout_variance": 0.9006957172884115,
+  "selected_train_relative_error": 0.2703288847813136,
+  "selected_holdout_relative_error": 0.27086809117073235,
+  "selected_train_energy": 0.9269222940528913,
+  "selected_holdout_energy": 0.9266304771855238,
+  "reduction_pct": 51.06382978723405,
+  "encoded_matrix_note": "The 47 columns in this run are encoded predictors, not 47 original survey fields. Full one-hot groups have linear dependencies, and unobserved Missing columns may be all zero.",
+  "numerical_rank": 41,
+  "selected_cutoff_relative_singular_gap": 0.005736685976208336,
+  "train_csr_bytes": 26493128,
+  "train_dense_selected_scores_bytes": 48410032,
+  "storage_note": "Fewer columns do not guarantee lower storage than the original sparse matrix: selected scores are dense. Respondent-level scores are not exported.",
+  "variance_definition": "Sum of centered projected-column variances / sum of original encoded-column variances, separately within each sample; not variance of MENTHLTH.",
+  "energy_definition": "Squared projected Frobenius norm / squared original Frobenius norm. Relative error = sqrt(1 - energy retained). This differs from centered variance.",
+  "preprocessing": "Fit BMI median, numeric means/scales, and categorical levels on training only. Standardize sleep/BMI; leave binary indicators unscaled. No full matrix centering. Unknown holdout levels encode as all zeros.",
+  "bmi_train_median": 27.41,
+  "complete_train_rows": 205698,
+  "complete_holdout_rows": 51310,
+  "sensitivity_notes": [
+    "The seed check uses the same split and preprocessing, changing only randomized SVD seed.",
+    "Half numeric weight changes the feature-space metric; its variance/error percentages are not directly comparable measures of a single unchanged target.",
+    "The missingness comparison evaluates both fits on the identical complete-predictor holdout subset, with baseline training preprocessing frozen. Complete-case selection may change respondent composition.",
+    "Full feature-dimension candidates are fitted, so alternate solver seeds should give nearly identical retained subspaces away from tied singular values. This does not test sampling stability."
+  ],
+  "alternate_seed_projector_distance": 3.413762552546515e-13,
+  "orthogonality_max_absolute_error": 2.220446049250313e-15,
+  "explicit_reconstruction_error": 0.2932444459382554,
+  "projection_identity_error": 0.29324444593825544,
+  "train_sparse_density": 0.171448208846376,
+  "elapsed_seconds": 8.876943583018146,
+  "limitations": "Unweighted respondents; linear representation depends on coding and scaling. Component signs are arbitrary. Variance retention is not evidence of causal effects, clinical groups, or outcome prediction.",
+  "documentation": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.TruncatedSVD.html",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-12-12T04:33:50.514276+00:00",
+  "body_pages": 5,
+  "appendix_pages": 3,
+  "total_pages": 8,
+  "main_text_limit": 6,
+  "repository_link": "https://github.com/LindseyZ1205/CS-6220_Data-Mining_Semester_Project",
+  "language": "English",
+  "sources": [
+    {
+      "label": "CDC BRFSS 2025 data and codebook",
+      "url": "https://www.cdc.gov/brfss/annual_data/annual_2025.html"
+    },
+    {
+      "label": "CDC BRFSS comparability and coverage notes",
+      "url": "https://www.cdc.gov/brfss/annual_data/2025/pdf/Compare_2025-508.pdf"
+    },
+    {
+      "label": "scikit-learn TruncatedSVD",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.TruncatedSVD.html"
+    },
+    {
+      "label": "scikit-learn OneHotEncoder",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"
+    },
+    {
+      "label": "SciPy logsumexp",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.logsumexp.html"
+    }
+  ],
+  "ai_assistance_disclosed": true
+}

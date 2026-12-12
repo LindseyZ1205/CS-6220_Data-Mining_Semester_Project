@@ -1,0 +1,4 @@
+group_a,group_b,bandwidth_a,bandwidth_b,overlap_area
+0 days,1-13 days,0.5,0.5,0.9464845956580917
+0 days,14-30 days,0.5,0.5,0.8824201150343327
+1-13 days,14-30 days,0.5,0.5,0.9231765947846843
