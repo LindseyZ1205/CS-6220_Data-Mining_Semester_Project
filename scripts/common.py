@@ -1,4 +1,4 @@
-"""字段解释、缺失规则及分组边界。"""
+"""Field definitions, missing-value rules, and group boundaries."""
 from pathlib import Path
 import hashlib, html, os, re
 import numpy as np
@@ -34,13 +34,13 @@ def codebook():
         if not rows: continue
         header=plain(rows[0]); m=re.search(r'SAS Variable Name:\s*([A-Za-z_][A-Za-z0-9_]*)',header)
         if not m: continue
-        # 州代码等长表会跨多个 HTML 表格，续表须累积，不能覆盖前面的档位。
+        # Append continued HTML tables instead of replacing earlier codebook categories.
         entry=out.setdefault(m[1],{'header':header,'rows':[]})
         entry['rows'].extend([[plain(c) for c in re.findall(r'<td\b.*?</td>',r,re.S)] for r in rows[2:]])
     return out
 
 def clean(raw):
-    """原始列不覆盖；每题分别处理特殊代码，保留原始空白与拒答的审计来源。"""
+    """Copy the raw columns and apply item-specific codes while preserving audit provenance."""
     data=raw.copy()
     for name,codes in MISSING.items(): data[name]=data[name].mask(data[name].isin(codes))
     data['MENTHLTH']=data.MENTHLTH.replace({88:0})
@@ -59,11 +59,11 @@ def json_write(path,obj):
     path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
 
 def exact_duplicate_indices(frame):
-    """只按传入的全部原始列判断相等，返回应移除的后续行索引。"""
+    """Compare all supplied raw columns and return later exact-duplicate row indices."""
     return frame.index[frame.duplicated(keep='first')].tolist()
 
 def key_issues(frame):
-    """同州同序号冲突与缺键都要求人工复查；不同州的同序号可并存。"""
+    """Flag conflicting or incomplete keys; the same sequence may appear in different states."""
     conflict=frame.duplicated(['_STATE','SEQNO'],keep=False)
     incomplete=frame[['_STATE','SEQNO']].isna().any(axis=1)
     return conflict,incomplete

@@ -26,15 +26,15 @@
     "coding": "coding_audit.csv; selected_codebook.json; report page 4",
     "deduplication": "duplicate_audit.json; record_decisions.csv; report page 5",
     "cleaning_flow": "cleaning_flow.csv; report page 1",
-    "presentation_flow": "discussion_notes_zh.pdf"
+    "presentation_flow": "progress_summary.pdf"
   },
   "script_sha256": {
-    "analyze.py": "76cf7801f17754996f5b0c36ff1dd6ed6d5f717c6ed7b7fd42ad2b772eef428d",
-    "benchmark.py": "7f2d72dd07d5142ac1b7d27cc587a944464077dd94df25ed83f56c321b871ce5",
-    "build_documents.py": "60de022cfbb820507858d0eeed0f4f159e99adef8c773b436b534ccba51b6975",
-    "common.py": "682137d89723a83933c1e0d0d1dcf713d9905411046fb792d80eb3b2a992ebc0",
-    "make_figures.py": "77d7b721c2fd4ebde34f74b1fdd25d96abaede72000f2992a36be362d05cf30f",
-    "verify.py": "da3dee65778e04d03f7b5365a216276b34add62cd421aaab8f85b65f0067fe8a"
+    "analyze.py": "8e6d2c77dfa13a8a99bd5cc7510888cbbfc74d32c488d42d131b724218f8f519",
+    "benchmark.py": "f117b2f541ff852ad05c3d7bdddfcd1cc031b9ccdc54a795474971b614f17ce1",
+    "build_documents.py": "c9775384eb01da98842acbb03405906ffaea92accc851eec988636e16d4da1e7",
+    "common.py": "8b18cd697f6eb9150cdd59389b5540f68486145a823415d0259c2a93638efb84",
+    "make_figures.py": "25231c4ecb02de00846cd313359b2937f86f9b5f3b75b5c5dcfbeb747893eef2",
+    "verify.py": "570d1092d1930c93af02f9d73985daa8dfec19f423d134797c65f62f0b27a0c9"
   },
   "output_sha256": {
     "tables/age_sleep_mental.csv": "184a0380b7f704814d4a635aa88f8c3c5954f4a7b71c7ea68b8119d11d0f57a1",
@@ -69,7 +69,6 @@
     "figures/sleep_mental_by_age.png": "a874f93ebbcb9a5df3c4c91a27350b1df30eeb69eb0b3f79330ad0a373b4de25",
     "figures/sleep_mental_by_income.png": "2c39666457b85a684935a00c35460f40889feb50f4a9044407cd3243f02f4f1e",
     "documents/Sleep_Mental_Health_Codewalk.ipynb": "6c46c425b1ec7e12af0bccc58117d71d9c20afa130c67f717bae5e5ff9a8b02c",
-    "documents/discussion_notes_zh.pdf": "e9d92fccbea83828f47734da98a92b6589ee91f2346c8cc7e4fb77d397b6b2d5",
     "documents/exploration_report.pdf": "e3d42976d79dfdd03e367d974b0dd7cc3b02c5077fb9d6de646f908f6e2a529e",
     "documents/progress_summary.pdf": "e2f016a46e8ef07cddc74025689ec30c901f175d316ee1bcf6c2ce4247b2f8e1"
   }

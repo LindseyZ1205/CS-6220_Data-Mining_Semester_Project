@@ -1,4 +1,4 @@
-"""不同块大小独立重读原始数据，核对编码频数、分组结果、键及输出文件。"""
+"""Independently reread the data and check code counts, summaries, keys, and outputs."""
 import json, re, sys
 from datetime import datetime, timezone
 import numpy as np
@@ -32,7 +32,7 @@ def main():
         else:actual=x.eq(int(code)).sum()
         assert actual==r.observed_n==r.codebook_n
     assert coding.groupby('variable').observed_n.sum().eq(n).all()
-    # 直接按有效范围选原始值，独立于主脚本的缺失替换字典。
+    # Select valid raw ranges independently of the main missing-value dictionary.
     d=raw.copy()
     d.MENTHLTH=raw.MENTHLTH.where(raw.MENTHLTH.between(1,30)).mask(raw.MENTHLTH.eq(88),0)
     d.SLEPTIM1=raw.SLEPTIM1.where(raw.SLEPTIM1.between(1,24))
@@ -78,7 +78,7 @@ def main():
         assert state[col].to_dict()==d.dropna(subset=fields).groupby('_STATE').size().to_dict()
     inv=pd.read_csv(T/'variable_inventory.csv'); assert len(inv)==meta['original_columns']==283 and inv.variable.nunique()==283
     assert inv.decision.eq('Retain working field').sum()==12
-    # 人为构造三种重复模式，检查“整行相同”与“同键冲突”的区别。
+    # Use synthetic cases to distinguish exact duplicates from conflicting keys.
     sample=pd.DataFrame({'_STATE':[1,2,1,1], 'SEQNO':['x','x','x','x'], 'answer':[5,5,5,9], 'other':[0,0,0,1]})
     assert exact_duplicate_indices(sample)==[2]
     kept=sample.drop(index=exact_duplicate_indices(sample))
@@ -96,16 +96,16 @@ def main():
     assert ref['raw_blank_counts']=={k:int(v) for k,v in blanks.items()}
     manifest=json.loads((T/'source_manifest.json').read_text())
     for name,r in manifest['inputs'].items():assert digest(ROOT/name)==r['sha256']
-    expected={'progress_summary.pdf':1,'exploration_report.pdf':9,'discussion_notes_zh.pdf':2}
+    expected={'progress_summary.pdf':1,'exploration_report.pdf':9}
     for name,count in expected.items():
         reader=PdfReader(HERE/'documents'/name);assert len(reader.pages)==count,(name,len(reader.pages))
         text='\n'.join(page.extract_text() or '' for page in reader.pages)
         assert any(a.get_object().get('/A',{}).get('/URI')==SOURCE for page in reader.pages for a in page.get('/Annots',[])),name
-        assert not re.search(r'\bPCA\b|\bSVD\b|Taylor|singleton|个人项目|AIGC',text,re.I)
+        assert not re.search(r'\bPCA\b|\bSVD\b|Taylor|singleton|AIGC',text,re.I)
     assert len(list((HERE/'figures').glob('*.png')))==4
     for p in (HERE/'figures').glob('*.png'):
         assert not p.name[0].isdigit()
         with Image.open(p) as im:im.verify()
-    result={'checked_date':datetime.now(timezone.utc).date().isoformat(),'independent_read_chunk_size':17000,'rows_verified':n,'all_checks_passed':True,'checks':['all_original_column_hashes_have_no_duplicate_candidates','all_column_types_and_blanks','codebook_range_and_special_code_counts','independent_group_counts_sums_means_medians_percentages','income_sleep_denominators','all_analysis_flow_counts_and_missingness','coverage_period_flags','continuous_chunk_coverage','per_state_source_and_analysis_counts','283_field_inventory_and_12_retained','synthetic_exact_duplicate_cross_state_and_conflict_cases','six_full_data_benchmark_runs_equal','source_hashes','pdf_page_counts_scope_and_four_pngs'],'requirement_locations':{'variable_selection':'tables/variable_inventory.csv; variable_selection.csv; report pages 2-3','relationships':'four figures; report pages 7-8','chunking_sampling_compute':'chunk_benchmark.csv; chunk_coverage.csv; state_coverage.csv; report page 6','coding':'coding_audit.csv; selected_codebook.json; report page 4','deduplication':'duplicate_audit.json; record_decisions.csv; report page 5','cleaning_flow':'cleaning_flow.csv; report page 1','presentation_flow':'discussion_notes_zh.pdf'},'script_sha256':{p.name:digest(p) for p in sorted((HERE/'scripts').glob('*.py'))},'output_sha256':{str(p.relative_to(HERE)):digest(p) for folder in ['tables','figures','documents'] for p in sorted((HERE/folder).iterdir()) if p.is_file() and p.name!='verification.json'}}
+    result={'checked_date':datetime.now(timezone.utc).date().isoformat(),'independent_read_chunk_size':17000,'rows_verified':n,'all_checks_passed':True,'checks':['all_original_column_hashes_have_no_duplicate_candidates','all_column_types_and_blanks','codebook_range_and_special_code_counts','independent_group_counts_sums_means_medians_percentages','income_sleep_denominators','all_analysis_flow_counts_and_missingness','coverage_period_flags','continuous_chunk_coverage','per_state_source_and_analysis_counts','283_field_inventory_and_12_retained','synthetic_exact_duplicate_cross_state_and_conflict_cases','six_full_data_benchmark_runs_equal','source_hashes','pdf_page_counts_scope_and_four_pngs'],'requirement_locations':{'variable_selection':'tables/variable_inventory.csv; variable_selection.csv; report pages 2-3','relationships':'four figures; report pages 7-8','chunking_sampling_compute':'chunk_benchmark.csv; chunk_coverage.csv; state_coverage.csv; report page 6','coding':'coding_audit.csv; selected_codebook.json; report page 4','deduplication':'duplicate_audit.json; record_decisions.csv; report page 5','cleaning_flow':'cleaning_flow.csv; report page 1','presentation_flow':'progress_summary.pdf'},'script_sha256':{p.name:digest(p) for p in sorted((HERE/'scripts').glob('*.py'))},'output_sha256':{str(p.relative_to(HERE)):digest(p) for folder in ['tables','figures','documents'] for p in sorted((HERE/folder).iterdir()) if p.is_file() and p.name!='verification.json'}}
     json_write(T/'verification.json',result);print('Independent verification passed.')
 if __name__=='__main__':main()

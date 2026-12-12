@@ -1,4 +1,4 @@
-"""从核查表与图形生成英文报告、进展摘要和中文讨论材料。"""
+"""Build the English exploration report and progress summary from audited outputs."""
 from pathlib import Path
 import argparse, html, json
 import pandas as pd
@@ -12,8 +12,8 @@ from common import *
 W=A4[0]-108
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--english-font',type=Path,default=Path('/System/Library/Fonts/Supplemental/Times New Roman.ttf'));ap.add_argument('--chinese-font',type=Path,default=Path('/Library/Fonts/Arial Unicode.ttf'));a=ap.parse_args()
-    pdfmetrics.registerFont(TTFont('English',str(a.english_font)));pdfmetrics.registerFont(TTFont('Chinese',str(a.chinese_font)))
+    ap=argparse.ArgumentParser();ap.add_argument('--english-font',type=Path,default=Path('/System/Library/Fonts/Supplemental/Times New Roman.ttf'));a=ap.parse_args()
+    pdfmetrics.registerFont(TTFont('English',str(a.english_font)))
     meta=json.loads((T/'analysis_metadata.json').read_text());bench=pd.read_csv(T/'chunk_benchmark.csv');flow=pd.read_csv(T/'cleaning_flow.csv');sel=pd.read_csv(T/'variable_selection.csv');coding=pd.read_csv(T/'coding_audit.csv',keep_default_na=False)
     overall=pd.read_csv(T/'sleep_mental.csv').set_index('sleep_group'); inc=pd.read_csv(T/'income_sleep_mental.csv').set_index(['income_group','sleep_group']); age=pd.read_csv(T/'age_sleep_mental.csv').set_index(['age_group','sleep_group']); incsleep=pd.read_csv(T/'income_sleep.csv').set_index(['income_group','sleep_group'])
     N=lambda stage:int(flow.loc[flow.stage.eq(stage),'n'].iloc[0])
@@ -25,9 +25,9 @@ def main():
     def rowcount(var,code):return int(coding.loc[coding.variable.eq(var)&coding.raw_value_or_range.eq(code),'observed_n'].iloc[0])
     def footer(canvas,doc):
         canvas.setFont('English',9);canvas.drawRightString(A4[0]-54,28,str(doc.page))
-    def build(name,pages,zh=False):
-        font='Chinese' if zh else 'English';size=10 if zh else 10.5
-        body=ParagraphStyle('body',fontName=font,fontSize=size,leading=15.5 if zh else 14.5,spaceAfter=8,wordWrap='CJK' if zh else None)
+    def build(name,pages):
+        font='English';size=10.5
+        body=ParagraphStyle('body',fontName=font,fontSize=size,leading=14.5,spaceAfter=8)
         title=ParagraphStyle('title',parent=body,fontSize=16,leading=22,spaceAfter=12)
         sub=ParagraphStyle('sub',parent=body,fontSize=12,leading=17,spaceAfter=6)
         cell=ParagraphStyle('cell',parent=body,fontSize=8.7,leading=11.5,spaceAfter=0)
@@ -40,7 +40,7 @@ def main():
                 if kind in ['p','h']:story.append(para(val,body if kind=='p' else sub))
                 elif kind=='t':
                     rows,widths=val;t=Table([[para(c,cell) for c in row] for row in rows],colWidths=widths,repeatRows=1,hAlign='LEFT')
-                    # 表格只用边线区分表头和表尾，不设底色。
+                    # Use table rules without background shading.
                     t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LINEABOVE',(0,0),(-1,0),.6,'black'),('LINEBELOW',(0,0),(-1,0),.5,'black'),('LINEBELOW',(0,-1),(-1,-1),.5,'black'),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5),('LEFTPADDING',(0,0),(-1,-1),4),('RIGHTPADDING',(0,0),(-1,-1),4)]));story.extend([t,Spacer(1,9)])
                 elif kind=='i':
                     fig_name,maxh=val;path=HERE/'figures'/f'{fig_name}.png'
@@ -49,7 +49,7 @@ def main():
                 elif kind=='l':
                     label,url=val;story.append(Paragraph(f'<link href="{html.escape(url,quote=True)}">{html.escape(label)}</link>',body))
         SimpleDocTemplate(str(HERE/'documents'/name),pagesize=A4,leftMargin=54,rightMargin=54,topMargin=43,bottomMargin=43,title=pages[0][0],author='').build(story,onFirstPage=footer,onLaterPages=footer)
-    # 每个分析的样本量单独呈现，后几行不是依次删减的清洗步骤。
+    # Show each analysis sample separately; later rows are not sequential exclusions.
     flowrows=[['Stage / analysis','Records','Excluded from retained']]+[[r.stage,f'{r.n:,}',f'{r.excluded_from_retained:,}'] for _,r in flow.iterrows()]
     primary=sel[sel.variable.isin(PRIMARY)];other=sel[~sel.variable.isin(PRIMARY)]
     selection_rows=lambda frame:[['Field / meaning','Role','Reason']]+[[r.variable+' / '+r.meaning,r.role,r.reason] for _,r in frame.iterrows()]
@@ -121,16 +121,5 @@ def main():
     build('exploration_report.pdf',report)
     summary=[p(f'The full 2025 BRFSS file contains {meta["original_records"]:,} adult survey records and {meta["original_columns"]} columns. Twelve working fields are retained: five primary analysis variables, four supplementary variables, and three identifier/coverage fields. The primary variables are mental-health days, sleep, activity, income and age. The five-variable definition does not remove the remaining working fields.'),p(f'All retained-field codebook frequencies match the original file. MENTHLTH=88 becomes zero days; 77 is unknown, 99 is refused, and blanks are kept separate in the audit. The complete-record and combined-key checks found no duplicates requiring removal and no conflicts. All records remain.'),p(f'The overall sleep/outcome sample has {N("Sleep and mental health"):,} records; income-stratified comparisons use {N("Sleep and mental health within income"):,}. Short and long sleep groups report more poor-mental-health days overall, but income and age groups differ in levels and contrasts. For <6 hours, mean days are {inc.loc[("<25k","<6"),"mean_days"]:.2f} in the lowest income band and {inc.loc[(">=100k","<6"),"mean_days"]:.2f} in the highest.'),p(f'Three chunk sizes were tested twice on the full file. Counts, sums, state coverage and selected-record hashes agree across all runs. The default is 10,000 rows ({meta["chunks_processed"]} chunks), with lower measured peak RSS than 20,000 and similar time. No sampling is used. All findings describe unweighted respondents; further comparisons will retain income and age rather than assume they are irrelevant.'),link('CDC 2025 BRFSS data and documentation',SOURCE)]
     build('progress_summary.pdf',[('Variable selection and exploratory progress',summary)])
-    notes=[('研究流程与主要发现',[
-      h('输入与研究问题'),p(f'输入是一份 {meta["original_records"]:,} 行、{meta["original_columns"]} 列的 2025 BRFSS 年度文件。一行是一条成人调查记录。问题是睡眠时长与过去 30 天心理健康不佳天数怎样关联，以及收入、年龄分组后这种关系是否变化。'),
-      h('变量为什么这样选'),p('12 个工作字段一直保留。主要分析明确为 5 个变量：心理健康天数、睡眠、活动、收入、年龄；性别、教育、BMI、吸烟是补充变量；地区、样本月份和序号用于识别与覆盖检查。7 字段完整样本用于缺失诊断，不等于每张图都必须使用这 7 列。变量选择表逐项写明作用与理由，全部 283 列另有去向记录。'),
-      h('清洗与有效样本'),p(f'MENTHLTH 的 88 表示没有不佳天数，转为 0；77 表示不知道，99 表示拒答，空白另计。不同字段分别处理，收入的 7 和 9 保留。未填补睡眠。睡眠与心理健康有 {N("Sleep and mental health"):,} 条有效记录，加入收入后为 {N("Sleep and mental health within income"):,} 条。各分析按所需字段选有效回答，不把收入缺失者从所有分析中删除。'),
-      h('从图中看到什么'),p(f'最低收入组报告少于 6 小时睡眠的比例为 {incsleep.loc[("<25k","<6"),"pct"]:.2f}%，最高收入组为 {incsleep.loc[(">=100k","<6"),"pct"]:.2f}%。同样少于 6 小时睡眠时，两个收入组心理健康不佳天数均值分别为 {inc.loc[("<25k","<6"),"mean_days"]:.2f} 和 {inc.loc[(">=100k","<6"),"mean_days"]:.2f}。这说明收入需要继续考虑。'),p(f'总体上 8 小时组均值低于 7 小时组，但 50-64 岁组的 7 小时均值为 {age.loc[("50-64","7"),"mean_days"]:.2f}，8 小时为 {age.loc[("50-64","8"),"mean_days"]:.2f}。总体图不能代替年龄组内比较。收入和年龄目前分别分组，尚未同时调整，也不据此解释因果关系。')]),
-      ('计算依据、记录规则与下一步',[
-      h('分块与抽样'),p(f'全部 {meta["original_records"]:,} 行都处理了，没有只取前几个块，也没有抽样。对 10,000、20,000、40,000 行块各做两次全量实测。三种设置的统计结果一致；10,000 行的峰值内存较低且耗时接近，因此采用每块 10,000 行，共 {meta["chunks_processed"]} 块。'),p(f'10,000 行设置的平均峰值 RSS 为 {meanbench.loc[10000,"peak_rss_mb"]:.1f} MB；20,000 行设置为 {meanbench.loc[20000,"peak_rss_mb"]:.1f} MB。'),p('分块只改变读取安排；抽样会改变参与分析的记录。所有块连续覆盖源行，逐州人数也核对一致。总体均值按有效天数总和除以有效人数计算；不能直接平均每块均值。峰值 RSS 包含 Python 进程和导入库，计时范围与缓存限制写在报告中。'),
-      h('重复记录规则'),p(f'跨州 SEQNO 重复保留；全 283 列完全相同才保留最早源行并记录其余源行；同地区与序号但内容不同则停止分析、列出记录核查。实测完全重复删除数为 {meta["exact_duplicate_rows_removed"]}，同键冲突为 {meta["conflicting_key_rows"]}，因此全部保留。联合键是本年度文件的记录键，不能推断为跨年个人键。'),
-      h('如果结构变化'),p('同一个人有多次访谈时，先明确行代表人还是访谈，核实标识符能否跨期追踪，再加入访谈期或访谈编号。若数据按题目拆表，先核对行粒度和连接关系，检查连接后是否增加人数。不能仅凭同一个编号重复就删。'),
-      h('继续分析的范围'),p('接下来在收入与年龄组中继续比较睡眠和活动的组合，先看各格人数；性别、教育等保留作补充比较。当前四张图都是未加权样本描述。'),link('CDC 数据与代码本',SOURCE)])]
-    build('discussion_notes_zh.pdf',notes,True)
-    print('Built 9-page report, 1-page summary and 2-page discussion notes.')
+    print('Built 9-page report and 1-page summary.')
 if __name__=='__main__':main()

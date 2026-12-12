@@ -1,4 +1,4 @@
-"""从有效回答分组表绘制睡眠、收入与年龄的描述图。"""
+"""Plot descriptive sleep, income, and age comparisons from valid-response summaries."""
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -9,7 +9,7 @@ F=HERE/'figures'
 COLORS=['#426F86','#B57045','#64865D','#877497']
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':11,'axes.spines.top':False,'axes.spines.right':False})
 def save(fig,name):
-    # 标题、坐标与图例保留；样本口径写入报告正文。
+    # Keep plot titles, axes, and legends; explain sample definitions in the report.
     fig.tight_layout(rect=(0,0,1,.94) if fig._suptitle else (0,0,1,1))
     assert all(t is fig._suptitle for t in fig.texts)
     fig.savefig(F/f'{name}.png',dpi=200,bbox_inches='tight');plt.close(fig)

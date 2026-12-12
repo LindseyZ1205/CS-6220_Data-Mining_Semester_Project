@@ -1,4 +1,4 @@
-"""独立进程测量不同块大小；每次读取完整 XPT，比较人数、求和及州覆盖。"""
+"""Benchmark chunk sizes in separate processes using all rows, counts, sums, and state coverage."""
 import argparse, hashlib, json, os, platform, resource, subprocess, sys, time
 import numpy as np
 import pandas as pd
@@ -9,7 +9,7 @@ def worker(size):
     for c in pd.read_sas(source(),format='xport',chunksize=size):
         chunks+=1;rows+=len(c)
         blank=c.isna().sum() if blank is None else blank+c.isna().sum()
-        # 行哈希按原始顺序连续更新，摘要不受块边界影响。
+        # Update row hashes in source order so chunk boundaries do not change the digest.
         h.update(pd.util.hash_pandas_object(c[FIELDS],index=False).to_numpy(dtype='<u8').tobytes())
         frames.append(c[FIELDS].copy())
     raw=pd.concat(frames,ignore_index=True);del frames
@@ -25,7 +25,7 @@ def main():
     if a.worker:
         print(json.dumps(worker(a.worker)));return
     runs=[];reference=None
-    # 两轮次序不同，减轻固定运行顺序的影响；不把热缓存时间当成首次冷读性能。
+    # Vary the order between trials; warm-cache timings do not measure cold-read performance.
     for trial,sizes in [(1,[10000,20000,40000]),(2,[40000,20000,10000])]:
         for size in sizes:
             proc=subprocess.run([sys.executable,__file__,'--worker',str(size)],capture_output=True,text=True,check=True)

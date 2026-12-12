@@ -1,4 +1,4 @@
-"""全量读取、逐字段编码核对、重复记录审计和分组汇总。"""
+"""Read the full dataset, audit codes and duplicates, and summarize groups."""
 import argparse, json, time, resource, sys
 from datetime import datetime, timezone
 import numpy as np
@@ -58,7 +58,7 @@ def main():
     if a.chunk_size<1: raise ValueError('chunk-size must be positive')
     T.mkdir(exist_ok=True); start=time.perf_counter(); book=codebook()
     frames=[]; hashes=[]; row_log=[]; types=None; blanks=None; offset=0
-    # 对全部原始列计算行哈希。相同哈希只用于找到候选，删除前仍逐列比较。
+    # Hash all original columns to find candidates; compare every column before removing duplicates.
     for number,chunk in enumerate(pd.read_sas(source(),format='xport',chunksize=a.chunk_size),1):
         if types is None:
             types=chunk.dtypes.astype(str).to_dict(); blanks=chunk.isna().sum()*0
@@ -82,7 +82,7 @@ def main():
         candidate_frame=pd.concat(pieces)
         delete=exact_duplicate_indices(candidate_frame)
         duplicate_candidates=len(candidate_frame)
-    # 完全相同的导入记录保留最早源行；跨州编号重复保留。同键不同内容中止分析，交人工核查。
+    # Keep the earliest exact duplicate and retain cross-state IDs. Stop for conflicting keys.
     retained=raw.drop(index=delete)
     conflict,missingkey=key_issues(retained)
     events=[]
@@ -99,7 +99,7 @@ def main():
     example=raw.SEQNO.value_counts().index[0]
     raw.loc[raw.SEQNO.eq(example),['_STATE','SEQNO']].to_csv(T/'cross_state_key_example.csv',index=False)
     data=clean(retained)
-    # 编码表逐行匹配当年代码本的值/范围；频数用本地原始列重新计算。
+    # Match each codebook value or range and recount it from the raw data.
     rules=[]
     for name in FIELDS:
         entry=book[name]
@@ -152,7 +152,7 @@ def main():
     income_sleep['income_valid_n']=income_sleep.groupby('income_group',observed=True).n.transform('sum')
     income_sleep['pct']=100*income_sleep.n/income_sleep.income_valid_n
     income_sleep.to_csv(T/'income_sleep.csv',index=False)
-    # 在完全相同的收入有效样本上同时计算总体与分组结果，区分样本变化和组内变化。
+    # Use the same income-available sample for pooled and grouped comparisons.
     summary(data.loc[data.INCOME3.notna()],['sleep_group']).to_csv(T/'sleep_mental_income_available.csv',index=False)
     summary(data.loc[data.INCOME3.isna()],['sleep_group']).to_csv(T/'sleep_mental_income_unavailable.csv',index=False)
     summary(data.loc[data._AGEG5YR.notna()],['sleep_group']).to_csv(T/'sleep_mental_age_available.csv',index=False)
