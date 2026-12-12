@@ -1,0 +1,14 @@
+{
+  "python": "3.12.14",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "logical_cpu_count": 10,
+  "measurement": "Fresh Python subprocess per run; ru_maxrss is lifetime peak resident set including interpreter and imports; decimal MB. Elapsed time covers read, raw blank counting, selected-field hashing, retention, cleaning and aggregation; excludes startup/import time. Main duplicate audit and PDF generation are outside benchmark scope. No disk-cache flush; results are local measurements, not a global optimum.",
+  "chunk_sizes": [
+    10000,
+    20000,
+    40000
+  ],
+  "repetitions": 2,
+  "default_chunk_size": 10000
+}

@@ -1,0 +1,15 @@
+{
+  "dataset_source": "https://www.cdc.gov/brfss/annual_data/annual_2025.html",
+  "coverage_reference": "https://www.cdc.gov/brfss/annual_data/2025/pdf/Compare_2025-508.pdf",
+  "checked_date": "2026-11-05",
+  "inputs": {
+    "LLCP2025.XPT ": {
+      "bytes": 799971280,
+      "sha256": "d99262f8854f018a600c3538ee78e4308569af700abe6b92b36180336c24dec2"
+    },
+    "codebook25_llcp-v2-508.html": {
+      "bytes": 3516710,
+      "sha256": "fe86a465f30f89de5847c83526caae092eef821d4c02e3453b8724d0ba788688"
+    }
+  }
+}

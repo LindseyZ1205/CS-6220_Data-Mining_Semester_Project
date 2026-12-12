@@ -1,0 +1,11 @@
+stage,required_fields,n,excluded_from_retained
+Raw records,None,356158,0
+After code conversion,"None; values recoded, no row deletion",356158,0
+After exact-row deduplication,All original columns compared,356158,0
+Sleep and mental health,"MENTHLTH, SLEPTIM1",323552,32606
+Income and sleep,"INCOME3, SLEPTIM1",272026,84132
+Sleep and mental health within income,"MENTHLTH, SLEPTIM1, INCOME3",268665,87493
+Sleep and mental health within age,"MENTHLTH, SLEPTIM1, _AGEG5YR",318532,37626
+Sleep and mental health with activity,"MENTHLTH, SLEPTIM1, EXERANY2",322877,33281
+All five primary variables,"MENTHLTH, SLEPTIM1, EXERANY2, INCOME3, _AGEG5YR",266119,90039
+Seven-field completeness diagnostic,"MENTHLTH, SLEPTIM1, EXERANY2, _AGEG5YR, SEXVAR, INCOME3, EDUCA",265580,90578

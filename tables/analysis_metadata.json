@@ -1,0 +1,43 @@
+{
+  "original_records": 356158,
+  "original_columns": 283,
+  "full_row_hash_candidates": 0,
+  "exact_duplicate_rows_removed": 0,
+  "retained_rows": 356158,
+  "conflicting_key_rows": 0,
+  "incomplete_key_rows": 0,
+  "seqno_repeat_rows_beyond_first": 336379,
+  "seqno_values_spanning_states": 15338,
+  "chunk_size": 10000,
+  "chunks_processed": 36,
+  "rows_processed": 356158,
+  "primary_variables": [
+    "MENTHLTH",
+    "SLEPTIM1",
+    "EXERANY2",
+    "INCOME3",
+    "_AGEG5YR"
+  ],
+  "working_fields": [
+    "_STATE",
+    "FMONTH",
+    "SEQNO",
+    "MENTHLTH",
+    "SLEPTIM1",
+    "EXERANY2",
+    "_AGEG5YR",
+    "SEXVAR",
+    "INCOME3",
+    "EDUCA",
+    "_BMI5",
+    "_SMOKER3"
+  ],
+  "sampling": false,
+  "codebook_year": 2025,
+  "coverage_flag_n": 5520,
+  "coverage_flag_sleep_blank_n": 5164,
+  "coverage_flag_sleep_nonblank_n": 356,
+  "unusual_valid_sleep_n": 3493,
+  "elapsed_seconds": 3.120409916999961,
+  "peak_rss_mb": 640.94208
+}

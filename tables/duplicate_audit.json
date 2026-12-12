@@ -1,0 +1,11 @@
+{
+  "original_records": 356158,
+  "original_columns": 283,
+  "full_row_hash_candidates": 0,
+  "exact_duplicate_rows_removed": 0,
+  "retained_rows": 356158,
+  "conflicting_key_rows": 0,
+  "incomplete_key_rows": 0,
+  "seqno_repeat_rows_beyond_first": 336379,
+  "seqno_values_spanning_states": 15338
+}

@@ -1,0 +1,916 @@
+{
+  "_STATE": {
+    "header": "‌ Label: State FIPS Code Section Name: Record Identiﬁcation Section Number: 0 Question Number: 1 Column: 1-2 Type of Variable: Num SAS Variable Name: _STATE Question Prologue: Question: State FIPS Code",
+    "rows": [
+      [
+        "1",
+        "Alabama",
+        "4,171",
+        "1.17",
+        "1.72"
+      ],
+      [
+        "2",
+        "Alaska",
+        "5,537",
+        "1.55",
+        "0.24"
+      ],
+      [
+        "4",
+        "Arizona",
+        "5,374",
+        "1.51",
+        "2.57"
+      ],
+      [
+        "5",
+        "Arkansas",
+        "5,119",
+        "1.44",
+        "1.02"
+      ],
+      [
+        "8",
+        "Colorado",
+        "9,437",
+        "2.65",
+        "2.02"
+      ],
+      [
+        "9",
+        "Connecticut",
+        "7,444",
+        "2.09",
+        "1.26"
+      ],
+      [
+        "10",
+        "Delaware",
+        "4,202",
+        "1.18",
+        "0.36"
+      ],
+      [
+        "11",
+        "District of Columbia",
+        "2,622",
+        "0.74",
+        "0.25"
+      ],
+      [
+        "12",
+        "Florida",
+        "13,458",
+        "3.78",
+        "8.19"
+      ],
+      [
+        "13",
+        "Georgia",
+        "6,191",
+        "1.74",
+        "3.71"
+      ],
+      [
+        "15",
+        "Hawaii",
+        "7,371",
+        "2.07",
+        "0.49"
+      ],
+      [
+        "16",
+        "Idaho",
+        "3,588",
+        "1.01",
+        "0.66"
+      ],
+      [
+        "17",
+        "Illinois",
+        "11,219",
+        "3.15",
+        "4.24"
+      ],
+      [
+        "18",
+        "Indiana",
+        "6,550",
+        "1.84",
+        "2.27"
+      ],
+      [
+        "19",
+        "Iowa",
+        "8,051",
+        "2.26",
+        "1.07"
+      ],
+      [
+        "20",
+        "Kansas",
+        "9,912",
+        "2.78",
+        "0.97"
+      ],
+      [
+        "21",
+        "Kentucky",
+        "7,459",
+        "2.09",
+        "1.52"
+      ],
+      [
+        "22",
+        "Louisiana",
+        "4,899",
+        "1.38",
+        "1.50"
+      ],
+      [
+        "23",
+        "Maine",
+        "12,206",
+        "3.43",
+        "0.49"
+      ],
+      [
+        "24",
+        "Maryland",
+        "12,943",
+        "3.63",
+        "2.08"
+      ],
+      [
+        "25",
+        "Massachusetts",
+        "9,497",
+        "2.67",
+        "2.46"
+      ],
+      [
+        "26",
+        "Michigan",
+        "10,173",
+        "2.86",
+        "3.40"
+      ],
+      [
+        "27",
+        "Minnesota",
+        "14,632",
+        "4.11",
+        "1.91"
+      ],
+      [
+        "29",
+        "Missouri",
+        "5,939",
+        "1.67",
+        "2.07"
+      ],
+      [
+        "30",
+        "Montana",
+        "5,853",
+        "1.64",
+        "0.39"
+      ],
+      [
+        "31",
+        "Nebraska",
+        "6,968",
+        "1.96",
+        "0.65"
+      ],
+      [
+        "33",
+        "New Hampshire",
+        "5,997",
+        "1.68",
+        "0.49"
+      ],
+      [
+        "34",
+        "New Jersey",
+        "6,739",
+        "1.89",
+        "3.19"
+      ],
+      [
+        "35",
+        "New Mexico",
+        "3,413",
+        "0.96",
+        "0.71"
+      ],
+      [
+        "36",
+        "New York",
+        "14,876",
+        "4.18",
+        "6.72"
+      ],
+      [
+        "37",
+        "North Carolina",
+        "3,529",
+        "0.99",
+        "3.74"
+      ],
+      [
+        "38",
+        "North Dakota",
+        "5,729",
+        "1.61",
+        "0.26"
+      ],
+      [
+        "39",
+        "Ohio",
+        "9,000",
+        "2.53",
+        "3.95"
+      ],
+      [
+        "40",
+        "Oklahoma",
+        "4,196",
+        "1.18",
+        "1.34"
+      ],
+      [
+        "41",
+        "Oregon",
+        "4,732",
+        "1.33",
+        "1.46"
+      ],
+      [
+        "42",
+        "Pennsylvania",
+        "3,017",
+        "0.85",
+        "4.42"
+      ],
+      [
+        "44",
+        "Rhode Island",
+        "5,435",
+        "1.53",
+        "0.38"
+      ],
+      [
+        "45",
+        "South Carolina",
+        "4,137",
+        "1.16",
+        "1.87"
+      ],
+      [
+        "46",
+        "South Dakota",
+        "4,135",
+        "1.16",
+        "0.30"
+      ],
+      [
+        "47",
+        "Tennessee",
+        "5,731",
+        "1.61",
+        "2.42"
+      ],
+      [
+        "48",
+        "Texas",
+        "6,250",
+        "1.75",
+        "10.25"
+      ],
+      [
+        "49",
+        "Utah",
+        "11,232",
+        "3.15",
+        "1.11"
+      ],
+      [
+        "50",
+        "Vermont",
+        "6,468",
+        "1.82",
+        "0.23"
+      ],
+      [
+        "51",
+        "Virginia",
+        "5,017",
+        "1.41",
+        "2.95"
+      ],
+      [
+        "53",
+        "Washington",
+        "19,499",
+        "5.47",
+        "2.69"
+      ],
+      [
+        "54",
+        "West Virginia",
+        "4,215",
+        "1.18",
+        "0.60"
+      ],
+      [
+        "55",
+        "Wisconsin",
+        "11,687",
+        "3.28",
+        "2.00"
+      ],
+      [
+        "56",
+        "Wyoming",
+        "4,537",
+        "1.27",
+        "0.20"
+      ],
+      [
+        "66",
+        "Guam",
+        "1,928",
+        "0.54",
+        "0.05"
+      ],
+      [
+        "72",
+        "Puerto Rico",
+        "3,844",
+        "1.08",
+        "1.14"
+      ]
+    ]
+  },
+  "FMONTH": {
+    "header": "‌ Label: File Month Section Name: Record Identiﬁcation Section Number: 0 Question Number: 8 Column: 17-18 Type of Variable: Num SAS Variable Name: FMONTH Question Prologue: Question: File Month",
+    "rows": [
+      [
+        "1",
+        "January",
+        "33,526",
+        "9.41",
+        "9.29"
+      ],
+      [
+        "2",
+        "February",
+        "32,381",
+        "9.09",
+        "8.28"
+      ],
+      [
+        "3",
+        "March",
+        "27,862",
+        "7.82",
+        "8.06"
+      ],
+      [
+        "4",
+        "April",
+        "27,428",
+        "7.70",
+        "8.09"
+      ],
+      [
+        "5",
+        "May",
+        "28,000",
+        "7.86",
+        "7.95"
+      ],
+      [
+        "6",
+        "June",
+        "34,049",
+        "9.56",
+        "9.10"
+      ],
+      [
+        "7",
+        "July",
+        "30,806",
+        "8.65",
+        "10.27"
+      ],
+      [
+        "8",
+        "August",
+        "26,934",
+        "7.56",
+        "7.93"
+      ],
+      [
+        "9",
+        "September",
+        "26,967",
+        "7.57",
+        "7.39"
+      ],
+      [
+        "10",
+        "October",
+        "28,081",
+        "7.88",
+        "7.96"
+      ],
+      [
+        "11",
+        "November",
+        "30,398",
+        "8.53",
+        "8.00"
+      ],
+      [
+        "12",
+        "December",
+        "29,726",
+        "8.35",
+        "7.67"
+      ]
+    ]
+  },
+  "SEQNO": {
+    "header": "‌ Label: Annual Sequence Number Section Name: Record Identiﬁcation Section Number: 0 ‌ Question Number: 15 Column: 36-45 Type of Variable: Char SAS Variable Name: SEQNO Question Prologue: Question: Annual Sequence Number",
+    "rows": [
+      [
+        "HIDDEN",
+        "Data not displayed",
+        "356,158",
+        "100.00",
+        "100.00"
+      ]
+    ]
+  },
+  "MENTHLTH": {
+    "header": "Label: Number of Days Mental Health Not Good Section Name: Healthy Days Core Section Number: 2 Question Number: 2 Column: 104-105 Type of Variable: Num SAS Variable Name: MENTHLTH Question Prologue: Question: Now thinking about your mental health, which includes stress, depression, and problems with emotions, for how many days during the past 30 days was your mental health not good?",
+    "rows": [
+      [
+        "1 - 30",
+        "Number of days Notes: _ _ Number of days",
+        "141,614",
+        "39.76",
+        "43.43"
+      ],
+      [
+        "88",
+        "None",
+        "208,060",
+        "58.42",
+        "54.56"
+      ],
+      [
+        "77",
+        "Don’t know/Not sure",
+        "4,496",
+        "1.26",
+        "1.43"
+      ],
+      [
+        "99",
+        "Refused",
+        "1,986",
+        "0.56",
+        "0.58"
+      ],
+      [
+        "BLANK",
+        "Not asked or Missing",
+        "2",
+        ".",
+        "."
+      ]
+    ]
+  },
+  "SLEPTIM1": {
+    "header": "Label: How Much Time Do You Sleep Section Name: Inadequate Sleep Core Section Number: 10 Question Number: 1 Column: 202-203 Type of Variable: Num SAS Variable Name: SLEPTIM1 Question Prologue: Question: On average, how many hours of sleep do you get in a 24-hour period?",
+    "rows": [
+      [
+        "1 - 24",
+        "Number of hours [1-24]",
+        "328,873",
+        "98.64",
+        "98.56"
+      ],
+      [
+        "77",
+        "Don’t know/Not Sure",
+        "3,571",
+        "1.07",
+        "1.11"
+      ],
+      [
+        "99",
+        "Refused",
+        "964",
+        "0.29",
+        "0.34"
+      ],
+      [
+        "BLANK",
+        "Missing",
+        "22,750",
+        ".",
+        "."
+      ]
+    ]
+  },
+  "EXERANY2": {
+    "header": "Label: Exercise in Past 30 Days Section Name: Exercise (Physical Activity) Core Section Number: 4 Question Number: 1 Column: 113 Type of Variable: Num SAS Variable Name: EXERANY2 Question Prologue: Question: During the past month, other than your regular job, did you participate in any physical activities or exercises such as running, calisthenics, golf, gardening, or walking for exercise?",
+    "rows": [
+      [
+        "1",
+        "Yes",
+        "272,901",
+        "76.62",
+        "77.29"
+      ],
+      [
+        "2",
+        "No",
+        "82,283",
+        "23.10",
+        "22.46"
+      ],
+      [
+        "7",
+        "Don’t know/Not Sure",
+        "653",
+        "0.18",
+        "0.17"
+      ],
+      [
+        "9",
+        "Refused",
+        "319",
+        "0.09",
+        "0.08"
+      ],
+      [
+        "BLANK",
+        "Not asked or Missing",
+        "2",
+        ".",
+        "."
+      ]
+    ]
+  },
+  "_AGEG5YR": {
+    "header": "Label: Reported age in ﬁve-year age categories calculated variable Section Name: Calculated Variables Module Number: 8 Question Number: 11 Column: 1977-1978 Type of Variable: Num SAS Variable Name: _AGEG5YR Question Prologue: Question: Fourteen-level age category",
+    "rows": [
+      [
+        "1",
+        "Age 18 to 24 Notes: 18 <= AGE <= 24",
+        "23,236",
+        "6.52",
+        "12.05"
+      ],
+      [
+        "2",
+        "Age 25 to 29 Notes: 25 <= AGE <= 29",
+        "18,003",
+        "5.05",
+        "7.52"
+      ],
+      [
+        "3",
+        "Age 30 to 34 Notes: 30 <= AGE <= 34",
+        "19,325",
+        "5.43",
+        "8.80"
+      ],
+      [
+        "4",
+        "Age 35 to 39 Notes: 35 <= AGE <= 39",
+        "21,444",
+        "6.02",
+        "7.74"
+      ],
+      [
+        "5",
+        "Age 40 to 44 Notes: 40 <= AGE <= 44",
+        "22,985",
+        "6.45",
+        "8.64"
+      ],
+      [
+        "6",
+        "Age 45 to 49 Notes: 45 <= AGE <= 49",
+        "22,020",
+        "6.18",
+        "6.74"
+      ],
+      [
+        "7",
+        "Age 50 to 54 Notes: 50 <= AGE <= 54",
+        "23,134",
+        "6.50",
+        "7.49"
+      ],
+      [
+        "8",
+        "Age 55 to 59 Notes: 55 <= AGE <= 59",
+        "26,007",
+        "7.30",
+        "6.71"
+      ],
+      [
+        "9",
+        "Age 60 to 64 Notes: 60 <= AGE <= 64",
+        "32,586",
+        "9.15",
+        "8.34"
+      ],
+      [
+        "10",
+        "Age 65 to 69 Notes: 65 <= AGE <= 69",
+        "37,109",
+        "10.42",
+        "7.18"
+      ],
+      [
+        "11",
+        "Age 70 to 74 Notes: 70 <= AGE <= 74",
+        "35,682",
+        "10.02",
+        "6.51"
+      ],
+      [
+        "12",
+        "Age 75 to 79 Notes: 75 <= AGE <= 79",
+        "31,071",
+        "8.72",
+        "4.76"
+      ],
+      [
+        "13",
+        "Age 80 or older Notes: 80 <= AGE <= 99",
+        "36,874",
+        "10.35",
+        "5.52"
+      ],
+      [
+        "14",
+        "Don’t know/Refused/Missing Notes: 7 <= AGE <= 9",
+        "6,682",
+        "1.88",
+        "1.97"
+      ]
+    ]
+  },
+  "SEXVAR": {
+    "header": "Label: Sex of Respondent Section Name: Respondent Sex Section Number: 0 Question Number: 1 Column: 86 Type of Variable: Num SAS Variable Name: SEXVAR Question Prologue: Question: Sex of Respondent",
+    "rows": [
+      [
+        "1",
+        "Male—Code=1 if LANDSEX4=1 or CELLSEX4=1",
+        "168,462",
+        "47.30",
+        "48.91"
+      ],
+      [
+        "2",
+        "Female—Code=2 if LANDSEX4=2 or CELLSEX4=2",
+        "187,696",
+        "52.70",
+        "51.09"
+      ]
+    ]
+  },
+  "INCOME3": {
+    "header": "Label: Income Level Section Name: Demographics Core Section Number: 8 Question Number: 15 Column: 185-186 Type of Variable: Num SAS Variable Name: INCOME3 Question Prologue: Question: Is your annual household income from all sources: (If respondent refuses at any income level, code ´Refused. ´)",
+    "rows": [
+      [
+        "1",
+        "Less than $10,000",
+        "7,723",
+        "2.21",
+        "2.68"
+      ],
+      [
+        "2",
+        "Less than $15,000 ($10,000 to < $15,000)",
+        "7,971",
+        "2.28",
+        "2.09"
+      ],
+      [
+        "3",
+        "Less than $20,000 ($15,000 to < $20,000)",
+        "10,285",
+        "2.95",
+        "2.85"
+      ],
+      [
+        "4",
+        "Less than $25,000 ($20,000 to < $25,000)",
+        "15,257",
+        "4.37",
+        "4.17"
+      ],
+      [
+        "5",
+        "Less than $35,000 ($25,000 to < $35,000)",
+        "31,691",
+        "9.08",
+        "8.84"
+      ],
+      [
+        "6",
+        "Less than $50,000 ($35,000 to < $50,000)",
+        "37,977",
+        "10.88",
+        "10.41"
+      ],
+      [
+        "7",
+        "Less than $75,000 ($50,000 to < $75,000)",
+        "46,329",
+        "13.27",
+        "12.38"
+      ],
+      [
+        "8",
+        "Less than $100,000 ($75,000 to < $100,000)",
+        "39,932",
+        "11.44",
+        "10.99"
+      ],
+      [
+        "9",
+        "Less than $150,000 ($100,000 to < $150,000)",
+        "43,403",
+        "12.44",
+        "12.40"
+      ],
+      [
+        "10",
+        "Less than $200,000 ($150,000 to < $200,000)",
+        "21,174",
+        "6.07",
+        "6.58"
+      ],
+      [
+        "11",
+        "$200,000 or more",
+        "23,366",
+        "6.69",
+        "7.72"
+      ],
+      [
+        "77",
+        "Don’t know/Not sure",
+        "29,831",
+        "8.55",
+        "9.63"
+      ],
+      [
+        "99",
+        "Refused",
+        "34,081",
+        "9.76",
+        "9.26"
+      ],
+      [
+        "BLANK",
+        "Not asked or Missing",
+        "7,138",
+        ".",
+        "."
+      ]
+    ]
+  },
+  "EDUCA": {
+    "header": "Label: Education Level Section Name: Demographics Core Section Number: 8 Question Number: 5 Column: 168 Type of Variable: Num SAS Variable Name: EDUCA Question Prologue: Question: What is the highest grade or year of school you completed?",
+    "rows": [
+      [
+        "1",
+        "Never attended school or only kindergarten",
+        "491",
+        "0.14",
+        "0.27"
+      ],
+      [
+        "2",
+        "Grades 1 through 8 (Elementary)",
+        "6,529",
+        "1.83",
+        "3.42"
+      ],
+      [
+        "3",
+        "Grades 9 through 11 (Some high school)",
+        "13,026",
+        "3.66",
+        "6.56"
+      ],
+      [
+        "4",
+        "Grade 12 or GED (High school graduate)",
+        "92,036",
+        "25.84",
+        "27.79"
+      ],
+      [
+        "5",
+        "College 1 year to 3 years (Some college or technical school)",
+        "93,958",
+        "26.38",
+        "28.93"
+      ],
+      [
+        "6",
+        "College 4 years or more (College graduate)",
+        "147,966",
+        "41.55",
+        "32.24"
+      ],
+      [
+        "9",
+        "Refused",
+        "2,147",
+        "0.60",
+        "0.79"
+      ],
+      [
+        "BLANK",
+        "Not asked or Missing",
+        "5",
+        ".",
+        "."
+      ]
+    ]
+  },
+  "_BMI5": {
+    "header": "Label: Computed body mass index Section Name: Calculated Variables Module Number: 8 Question Number: 18 Column: 1994-1997 Type of Variable: Num SAS Variable Name: _BMI5 Question Prologue: Question: Body Mass Index (BMI)",
+    "rows": [
+      [
+        "1 - 9999",
+        "1 or greater Notes: WTKG3/(HTM4*HTM4) (Has 2 implied decimal places)",
+        "323,596",
+        "100.00",
+        "100.00"
+      ],
+      [
+        "BLANK",
+        "Don’t know/Refused/Missing Notes: WTKG3 = 777 or 999 or HTM4 = 777 or 999",
+        "32,562",
+        ".",
+        "."
+      ]
+    ]
+  },
+  "_SMOKER3": {
+    "header": "Label: Computed Smoking Status Section Name: Calculated Variables Module Number: 11 Question Number: 1 Column: 2003 Type of Variable: Num SAS Variable Name: _SMOKER3 Question Prologue: Question: Four-level smoker status: Everyday smoker, Someday smoker, Former smoker, Non-smoker",
+    "rows": [
+      [
+        "1",
+        "Current smoker - now smokes every day Notes: SMOKE100 = 1 and SMOKEDAY = 1",
+        "24,020",
+        "6.74",
+        "6.37"
+      ],
+      [
+        "2",
+        "Current smoker - now smokes some days Notes: SMOKE100 = 1 and SMOKEDAY = 2",
+        "10,454",
+        "2.94",
+        "3.21"
+      ],
+      [
+        "3",
+        "Former smoker Notes: SMOKE100 = 1 and SMOKEDAY = 3",
+        "96,080",
+        "26.98",
+        "23.05"
+      ],
+      [
+        "4",
+        "Never smoked Notes: SMOKE100 = 2",
+        "204,951",
+        "57.54",
+        "60.27"
+      ],
+      [
+        "9",
+        "Don’t know/Refused/Missing Notes: SMOKE100 = 1 and SMOKEDAY = 9 or SMOKE100 = 7 or 9 or Missing",
+        "20,653",
+        "5.80",
+        "7.09"
+      ]
+    ]
+  }
+}
