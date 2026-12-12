@@ -40,7 +40,7 @@ The main sleep/mental-health comparison includes 323,552 records. Short and long
 | [figures](figures/) | Four exploratory figures |
 | [Exploration report](documents/exploration_report.pdf) | Detailed exploration report, not the final six-page report |
 | [Progress summary](documents/progress_summary.pdf) | Short project update |
-| [Codewalk notebook](documents/Sleep_Mental_Health_Codewalk.ipynb) | Saved tables and three embedded figures; it does not rerun the raw-data analysis |
+| [Codewalk notebook](documents/Sleep_Mental_Health_Codewalk.ipynb) | Saved summary notes and three embedded figures; it does not rerun the raw-data analysis |
 | [Discussion notes](documents/discussion_notes_zh.pdf) | Optional Chinese study notes |
 
 The report, figures, and benchmark measurements are saved snapshots from the existing project. `tables/verification.json` records the latest verification run; it does not mean all snapshots were newly generated.
